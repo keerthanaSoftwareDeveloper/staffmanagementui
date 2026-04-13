@@ -1,0 +1,136 @@
+// ==================== Variables ====================
+$primary-color: #667eea;
+$text-secondary: #6b7280;
+$text-light: #9ca3af;
+$border-color: #e5e7eb;
+$bg-light: #f9fafb;
+$bg-white: #ffffff;
+$shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
+$transition-duration: 0.3s;
+
+// ==================== Sidebar ====================
+.dashboard-sidebar {
+  width: 280px;
+  background: $bg-white;
+  border-right: 1px solid $border-color;
+  overflow-y: auto;
+  transition: all $transition-duration ease;
+
+  @media (max-width: 768px) {
+    position: fixed;
+    left: 0;
+    top: 64px;
+    width: 100%;
+    max-width: 280px;
+    height: calc(100vh - 64px);
+    transform: translateX(-100%);
+    z-index: 90;
+    border-right: 1px solid $border-color;
+    box-shadow: $shadow-lg;
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.sidebar-nav {
+  padding: 24px 0;
+}
+
+.nav-section {
+  padding: 0 12px;
+  margin-bottom: 24px;
+
+  .nav-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: $text-light;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 12px;
+    margin: 0 0 12px 0;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin: 4px 0;
+  border-radius: 8px;
+  color: $text-secondary;
+  text-decoration: none;
+  transition: all $transition-duration ease;
+  cursor: pointer;
+  font-size: 14px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background-color: $bg-light;
+    color: $primary-color;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: $primary-color;
+    border-left: 3px solid $primary-color;
+    padding-left: 9px;
+    font-weight: 600;
+  }
+}
+
+// ==================== Scrollbar Styling ====================
+.dashboard-sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb {
+  background: $border-color;
+  border-radius: 4px;
+
+  &:hover {
+    background: $text-light;
+  }
+}
+
+// ==================== Dark Mode Support ====================
+@media (prefers-color-scheme: dark) {
+  .dashboard-sidebar {
+    background: #1f2937;
+    border-color: #374151;
+  }
+
+  .nav-item {
+    color: #d1d5db;
+
+    &:hover {
+      background-color: #374151;
+      color: $primary-color;
+    }
+
+    &.active {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+      color: $primary-color;
+    }
+  }
+
+  .dashboard-sidebar::-webkit-scrollbar-thumb {
+    background: #4b5563;
+
+    &:hover {
+      background: #6b7280;
+    }
+  }
+}
+

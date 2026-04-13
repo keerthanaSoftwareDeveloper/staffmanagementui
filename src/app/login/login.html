@@ -1,0 +1,219 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <!-- Left Side: Brand Section -->
+    <div class="login-brand">
+      <div class="brand-content">
+        <div class="logo">
+          <svg
+            width="60"
+            height="60"
+            viewBox="0 0 60 60"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect width="60" height="60" rx="12" fill="url(#gradient)" />
+            <text
+              x="50%"
+              y="50%"
+              dominant-baseline="middle"
+              text-anchor="middle"
+              font-size="28"
+              font-weight="bold"
+              fill="white"
+            >
+              SM
+            </text>
+            <defs>
+              <linearGradient
+                id="gradient"
+                x1="0"
+                y1="0"
+                x2="60"
+                y2="60"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#667eea" />
+                <stop offset="100%" stop-color="#764ba2" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand-title">Staff Manager</h1>
+        <p class="brand-subtitle">Manage your team efficiently</p>
+      </div>
+    </div>
+
+    <!-- Right Side: Form Section -->
+    <div class="login-form-section">
+      <div class="form-container">
+        <h2 class="form-title">Welcome Back</h2>
+        <p class="form-subtitle">Sign in to your account to continue</p>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="alert alert-error">
+          {{ errorMessage }}
+        </div>
+
+        <form (ngSubmit)="login()" class="login-form">
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <div class="input-wrapper">
+              <svg
+                class="input-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <input
+                id="email"
+                type="email"
+                [(ngModel)]="email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <svg
+                class="input-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                [(ngModel)]="password"
+                name="password"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePasswordVisibility()"
+              >
+                <svg
+                  *ngIf="!showPassword"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg
+                  *ngIf="showPassword"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                  />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me & Forget Password -->
+          <div class="form-options">
+            <div class="checkbox-wrapper">
+              <input
+                id="remember"
+                type="checkbox"
+                [(ngModel)]="rememberMe"
+                name="rememberMe"
+                class="checkbox-input"
+              />
+              <label for="remember" class="checkbox-label">Remember me</label>
+            </div>
+            <button
+              type="button"
+              class="forget-link"
+              (click)="navigateToForgetPassword()"
+            >
+              Forgot password?
+            </button>
+          </div>
+
+          <!-- Login Button -->
+          <button type="submit" class="login-button" [disabled]="!email || !password">
+            <span class="button-text">Sign In</span>
+            <svg
+              class="button-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>Don't have an account?</span>
+        </div>
+
+        <!-- Register Link -->
+        <button
+          type="button"
+          class="register-button"
+          (click)="navigateToRegister()"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <line x1="20" y1="8" x2="20" y2="14" />
+            <line x1="23" y1="11" x2="17" y2="11" />
+          </svg>
+          Create new account
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <p>© 2026 Staff Manager. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</div>
